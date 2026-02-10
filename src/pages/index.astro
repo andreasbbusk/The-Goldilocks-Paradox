@@ -1,0 +1,122 @@
+---
+import Canvas from "../components/Canvas.astro";
+import Layout from "../layouts/Layout.astro";
+import { chapters } from "../scrollytelling/chapters";
+---
+
+<script>
+   import { initializeScrollytelling } from "../scrollytelling/bootstrap";
+
+   const boot = () => {
+      void initializeScrollytelling();
+   };
+
+   if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", boot, { once: true });
+   } else {
+      boot();
+   }
+</script>
+
+<Layout
+   title="Goldilocks Paradox"
+   description="A one-page scrollytelling experience about Earth, Venus, and Mars."
+>
+   <Canvas />
+
+   <main>
+
+      {
+         chapters.map((chapter) => (
+            <section id={chapter.id} class="chapter" data-chapter={chapter.id}>
+               <p class="tag">{chapter.tag}</p>
+               <h2>{chapter.title}</h2>
+               <p>{chapter.body}</p>
+            </section>
+         ))
+      }
+   </main>
+</Layout>
+
+<style lang="scss">
+   :global(canvas) {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+   }
+
+   main {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 68rem);
+      margin: 0 auto;
+      padding: clamp(1rem, 3vw, 2.2rem);
+   }
+
+   .intro {
+      min-height: 30vh;
+      display: grid;
+      gap: 1rem;
+      align-content: end;
+      justify-items: center;
+      text-align: center;
+
+      p {
+         color: hsl(0deg 0% 92% / 85%);
+         max-width: 46ch;
+      }
+   }
+
+   .chapter {
+      min-height: 100vh;
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      gap: 0.9rem;
+      padding: min(12vh, 7rem) clamp(0.6rem, 2vw, 1.2rem);
+      text-shadow: 0 0 2rem hsl(0deg 0% 0% / 55%);
+
+      .tag {
+         letter-spacing: 0.22em;
+         text-transform: uppercase;
+         opacity: 0.9;
+         font-size: clamp(0.8rem, 0.4vw + 0.75rem, 1rem);
+      }
+
+      h2 {
+         font-size: clamp(2.6rem, 7vw, 6rem);
+         letter-spacing: 0.08em;
+         text-transform: uppercase;
+         font-weight: normal;
+      }
+
+      p {
+         max-width: 42ch;
+         line-height: 1.45;
+         color: hsl(0deg 0% 95% / 84%);
+      }
+   }
+
+   :global(body[data-active-chapter="earth"]) .chapter[data-chapter="earth"],
+   :global(body[data-active-chapter="venus"]) .chapter[data-chapter="venus"],
+   :global(body[data-active-chapter="mars"]) .chapter[data-chapter="mars"] {
+      opacity: 1;
+   }
+
+   .chapter {
+      opacity: 0.55;
+      transition: opacity 220ms ease-out;
+   }
+
+   @media (width < 55rem) {
+      .chapter {
+         justify-items: center;
+         text-align: center;
+
+         p {
+            max-width: 34ch;
+         }
+      }
+   }
+</style>

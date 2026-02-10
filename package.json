@@ -1,0 +1,20 @@
+{
+   "name": "goldilox-paradox",
+   "version": "0.0.0",
+   "private": true,
+   "type": "module",
+   "scripts": {
+      "build": "astro build",
+      "dev": "astro dev",
+      "preview": "astro preview",
+      "serve": "npm run build && npm run preview"
+   },
+   "dependencies": {
+      "astro": "^5.17.1",
+      "sass": "^1.97.3",
+      "three": "^0.180.0"
+   },
+   "devDependencies": {
+      "@types/three": "^0.182.0"
+   }
+}
